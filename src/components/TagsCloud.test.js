@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import TagsCloud from './TagsCloud';
 
 const mockCloudTags = [
@@ -29,4 +29,13 @@ test("renders tags with correct size", () => {
     expect(tag1Button).toHaveClass("text-2xl");
     expect(tag2Button).toHaveClass("text-lg");
     expect(tag3Button).toHaveClass("text-base");
+});
+
+test("calls processTag with correct param", async () => {
+    const processTag = jest.fn();
+    render(<TagsCloud cloudTags={mockCloudTags} processTag={processTag} />);
+    const tag2Button = screen.getByText("tag2(3)");
+    tag2Button.click();
+
+    await waitFor(() => expect(processTag).toHaveBeenCalledWith("tag2"));
 });
