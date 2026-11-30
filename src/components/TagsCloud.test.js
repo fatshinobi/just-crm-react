@@ -18,3 +18,15 @@ test("renders tags with correct text", () => {
     expect(tag2Button).toBeInTheDocument();
     expect(tag3Button).toBeInTheDocument();
 });
+
+test("renders tags with correct size", () => {
+    render(<TagsCloud cloudTags={mockCloudTags} processTag={jest.fn()} />);
+
+    const tag1Button = screen.getByText("tag1(5)");
+    const tag2Button = screen.getByText("tag2(3)");
+    const tag3Button = screen.getByText("tag3(1)");
+
+    expect(tag1Button).toHaveClass("text-2xl");
+    expect(tag2Button).toHaveClass("text-lg");
+    expect(tag3Button).toHaveClass("text-base");
+});
