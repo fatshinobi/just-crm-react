@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
-import { useLocation, Link, useParams, useNavigate } from "react-router-dom";
+import { useLocation, Link, useParams } from "react-router-dom";
 import { apiGet } from "../api/apiFetch";
 
 function TagsDetails({ tagType, tagName }) {
     const [tags, setTags] = useState([]);
     const location = useLocation();
     const { id } = useParams();
-    const navigate = useNavigate();
 
     const tagApiEndpoints = {
         0: "customers",
