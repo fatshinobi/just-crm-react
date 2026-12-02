@@ -1,0 +1,22 @@
+import { render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter, Routes, Route } from "react-router-dom";
+import Sidebar from './Sidebar'
+
+test("renders menu items with correct text", () => {
+    render(
+        <MemoryRouter>
+            <Sidebar />
+        </MemoryRouter>
+    );
+
+    const companyMenu = screen.getByText("Create Company");
+    const personMenu = screen.getByText("Create Person");
+    const appointmentMenu = screen.getByText("Create Appointment");
+    const opportunityMenu = screen.getByText("Create Opportunity");
+
+    expect(companyMenu).toBeInTheDocument();
+    expect(personMenu).toBeInTheDocument();
+    expect(appointmentMenu).toBeInTheDocument();
+    expect(opportunityMenu).toBeInTheDocument();
+
+});
