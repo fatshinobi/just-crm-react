@@ -20,3 +20,20 @@ test("renders menu items with correct text", () => {
     expect(opportunityMenu).toBeInTheDocument();
 
 });
+
+test("company menu item has correct address", () => {
+    render(
+        <MemoryRouter>
+            <Sidebar />
+        </MemoryRouter>
+    );
+
+    const companyMenu = screen.getByText("Create Company");
+    //const companyMenuLink = screen.getByRole("a", { text: "Create Company" });
+    //const personMenu = screen.getByText("Create Person");
+    //const appointmentMenu = screen.getByText("Create Appointment");
+    //const opportunityMenu = screen.getByText("Create Opportunity");
+
+    expect(companyMenu).toHaveAttribute("href", "/company/create");;
+
+});
