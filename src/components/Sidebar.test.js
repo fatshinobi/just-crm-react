@@ -30,7 +30,7 @@ test("company menu item has correct address", () => {
 
     const companyMenu = screen.getByText("Create Company");
 
-    expect(companyMenu).toHaveAttribute("href", "/company/create");;
+    expect(companyMenu).toHaveAttribute("href", "/company/create");
 });
 
 test("person menu item has correct address", () => {
@@ -42,5 +42,17 @@ test("person menu item has correct address", () => {
 
     const personMenu = screen.getByText("Create Person");
 
-    expect(personMenu).toHaveAttribute("href", "/person/create");;
+    expect(personMenu).toHaveAttribute("href", "/person/create");
+});
+
+test("appointment menu item has correct address for default", () => {
+    render(
+        <MemoryRouter>
+            <Sidebar />
+        </MemoryRouter>
+    );
+
+    const appointmentMenu = screen.getByText("Create Appointment");
+
+    expect(appointmentMenu).toHaveAttribute("href", "/dashboard/appointments/create");
 });
