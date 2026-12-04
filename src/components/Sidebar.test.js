@@ -104,3 +104,15 @@ test("opportunity menu item has correct address for companies", () => {
 
     expect(opportunityMenu).toHaveAttribute("href", "/opportunities/create");
 });
+
+test("opportunity menu item has correct address for people", () => {
+    render(
+        <MemoryRouter initialEntries={["/people"]}>
+            <Sidebar />
+        </MemoryRouter>
+    );
+
+    const opportunityMenu = screen.getByText("Create Opportunity");
+
+    expect(opportunityMenu).toHaveAttribute("href", "/opportunities/create");
+});
