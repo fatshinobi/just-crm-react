@@ -80,3 +80,15 @@ test("appointment menu item has correct address for people", () => {
 
     expect(appointmentMenu).toHaveAttribute("href", "/people/appointment/create");
 });
+
+test("opportunity menu item has correct address for default", () => {
+    render(
+        <MemoryRouter>
+            <Sidebar />
+        </MemoryRouter>
+    );
+
+    const opportunityMenu = screen.getByText("Create Opportunity");
+
+    expect(opportunityMenu).toHaveAttribute("href", "/opportunities/create");
+});
