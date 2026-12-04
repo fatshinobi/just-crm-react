@@ -56,3 +56,15 @@ test("appointment menu item has correct address for default", () => {
 
     expect(appointmentMenu).toHaveAttribute("href", "/dashboard/appointments/create");
 });
+
+test("appointment menu item has correct address for companies", () => {
+    render(
+        <MemoryRouter initialEntries={["/companies"]}>
+            <Sidebar />
+        </MemoryRouter>
+    );
+
+    const appointmentMenu = screen.getByText("Create Appointment");
+
+    expect(appointmentMenu).toHaveAttribute("href", "/companies/appointment/create");
+});
