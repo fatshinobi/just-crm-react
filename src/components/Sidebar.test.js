@@ -20,3 +20,99 @@ test("renders menu items with correct text", () => {
     expect(opportunityMenu).toBeInTheDocument();
 
 });
+
+test("company menu item has correct address", () => {
+    render(
+        <MemoryRouter>
+            <Sidebar />
+        </MemoryRouter>
+    );
+
+    const companyMenu = screen.getByText("Create Company");
+
+    expect(companyMenu).toHaveAttribute("href", "/company/create");
+});
+
+test("person menu item has correct address", () => {
+    render(
+        <MemoryRouter>
+            <Sidebar />
+        </MemoryRouter>
+    );
+
+    const personMenu = screen.getByText("Create Person");
+
+    expect(personMenu).toHaveAttribute("href", "/person/create");
+});
+
+test("appointment menu item has correct address for default", () => {
+    render(
+        <MemoryRouter>
+            <Sidebar />
+        </MemoryRouter>
+    );
+
+    const appointmentMenu = screen.getByText("Create Appointment");
+
+    expect(appointmentMenu).toHaveAttribute("href", "/dashboard/appointments/create");
+});
+
+test("appointment menu item has correct address for companies", () => {
+    render(
+        <MemoryRouter initialEntries={["/companies"]}>
+            <Sidebar />
+        </MemoryRouter>
+    );
+
+    const appointmentMenu = screen.getByText("Create Appointment");
+
+    expect(appointmentMenu).toHaveAttribute("href", "/companies/appointment/create");
+});
+
+test("appointment menu item has correct address for people", () => {
+    render(
+        <MemoryRouter initialEntries={["/people"]}>
+            <Sidebar />
+        </MemoryRouter>
+    );
+
+    const appointmentMenu = screen.getByText("Create Appointment");
+
+    expect(appointmentMenu).toHaveAttribute("href", "/people/appointment/create");
+});
+
+test("opportunity menu item has correct address for default", () => {
+    render(
+        <MemoryRouter>
+            <Sidebar />
+        </MemoryRouter>
+    );
+
+    const opportunityMenu = screen.getByText("Create Opportunity");
+
+    expect(opportunityMenu).toHaveAttribute("href", "/opportunities/create");
+});
+
+test("opportunity menu item has correct address for companies", () => {
+    render(
+        <MemoryRouter initialEntries={["/companies"]}>
+            <Sidebar />
+        </MemoryRouter>
+    );
+
+    const opportunityMenu = screen.getByText("Create Opportunity");
+
+    expect(opportunityMenu).toHaveAttribute("href", "/opportunities/create");
+});
+
+test("opportunity menu item has correct address for people", () => {
+    render(
+        <MemoryRouter initialEntries={["/people"]}>
+            <Sidebar />
+        </MemoryRouter>
+    );
+
+    const opportunityMenu = screen.getByText("Create Opportunity");
+
+    expect(opportunityMenu).toHaveAttribute("href", "/opportunities/create");
+});
