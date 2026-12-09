@@ -66,7 +66,7 @@ test("appointment menu item has correct address for companies", () => {
 
     const appointmentMenu = screen.getByText("Create Appointment");
 
-    expect(appointmentMenu).toHaveAttribute("href", "/companies/appointment/create");
+    expect(appointmentMenu).toHaveAttribute("href", "/dashboard/appointments/create");
 });
 
 test("appointment menu item has correct address for people", () => {
@@ -78,7 +78,7 @@ test("appointment menu item has correct address for people", () => {
 
     const appointmentMenu = screen.getByText("Create Appointment");
 
-    expect(appointmentMenu).toHaveAttribute("href", "/people/appointment/create");
+    expect(appointmentMenu).toHaveAttribute("href", "/dashboard/appointments/create");
 });
 
 test("opportunity menu item has correct address for default", () => {
