@@ -14,17 +14,6 @@ function Sidebar() {
       }
     };
 
-    const createOpportunitiesLink = () => {
-      switch (true) {
-        case location.pathname.includes("/companies"):
-            return "opportunities/create";
-        case location.pathname.includes("/people"):
-            return "opportunities/create";
-        default:
-            return "opportunities/create";
-      }
-    };
-
     return (
         <div className="p-4 space-y-2">
             <Link to="/company/create" className="flex items-center px-3 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-blue-50 hover:text-blue-600 transition-colors">
@@ -45,7 +34,7 @@ function Sidebar() {
                 </svg>
                 Create Appointment
             </Link>
-            <Link to={createOpportunitiesLink()} className="flex items-center px-3 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-blue-50 hover:text-blue-600 transition-colors">
+            <Link to="/opportunities/create" className="flex items-center px-3 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-blue-50 hover:text-blue-600 transition-colors">
                 <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-8.414l-2.293-2.293a1 1 0 0 0-1.414 1.414l3 3a1 1 0 0 0 1.414 0l6-6a1 1 0 0 0-1.414-1.414L11 13.586z"></path>
                 </svg>
