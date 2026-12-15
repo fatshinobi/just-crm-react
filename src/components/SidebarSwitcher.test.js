@@ -1,0 +1,122 @@
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from "react-router-dom";
+import SidebarSwitcher from './SidebarSwitcher';
+
+jest.mock('./appointments/Create', () => {
+    const React = require('react');
+
+    return function MockComponent() {
+        return React.createElement('div', { 'data-testid': 'appointment_create' });
+    };
+});
+
+jest.mock('./SearchPanel', () => {
+    const React = require('react');
+
+    return function MockComponent() {
+        return React.createElement('div', { 'data-testid': 'search_panel' });
+    };
+});
+
+jest.mock('./Sidebar', () => {
+    const React = require('react');
+
+    return function MockComponent() {
+        return React.createElement('div', { 'data-testid': 'sidebar' });
+    };
+});
+
+jest.mock('./companies/CompaniesTagsSidebar', () => {
+    const React = require('react');
+
+    return function MockComponent() {
+        return React.createElement('div', { 'data-testid': 'companies_tags_sidebar' });
+    };
+});
+
+jest.mock('./companies/Edit', () => {
+    const React = require('react');
+
+    return function MockComponent() {
+        return React.createElement('div', { 'data-testid': 'company_edit' });
+    };
+});
+
+jest.mock('./companies/Show', () => {
+    const React = require('react');
+
+    return function MockComponent() {
+        return React.createElement('div', { 'data-testid': 'company_show' });
+    };
+});
+
+jest.mock('./companies/Create', () => {
+    const React = require('react');
+
+    return function MockComponent() {
+        return React.createElement('div', { 'data-testid': 'company_create' });
+    };
+});
+
+test('renders correct component for /companies/appointment/create', () => {
+    render(
+        <MemoryRouter initialEntries={["/companies/appointment/create"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('appointment_create')).toBeInTheDocument();
+});
+
+
+test('renders correct component for /companies', () => {
+    render(
+        <MemoryRouter initialEntries={["/companies"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('search_panel')).toBeInTheDocument();
+    expect(screen.getByTestId('sidebar')).toBeInTheDocument();
+    expect(screen.getByTestId('companies_tags_sidebar')).toBeInTheDocument();
+});
+
+test('renders correct component for /company/edit', () => {
+    render(
+        <MemoryRouter initialEntries={["/company/edit"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('company_edit')).toBeInTheDocument();
+});
+
+test('renders correct component for /company/show', () => {
+    render(
+        <MemoryRouter initialEntries={["/company/show"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('company_show')).toBeInTheDocument();
+});
+
+test('renders correct component for /company/create', () => {
+    render(
+        <MemoryRouter initialEntries={["/company/create"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('company_create')).toBeInTheDocument();
+});
+
+test('renders correct component for /company/details', () => {
+    render(
+        <MemoryRouter initialEntries={["/company/details"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('company_show')).toBeInTheDocument();
+});
