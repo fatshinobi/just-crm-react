@@ -50,6 +50,14 @@ jest.mock('./companies/Show', () => {
     };
 });
 
+jest.mock('./companies/Create', () => {
+    const React = require('react');
+
+    return function MockComponent() {
+        return React.createElement('div', { 'data-testid': 'company_create' });
+    };
+});
+
 test('renders correct component for /companies/appointment/create', () => {
     render(
         <MemoryRouter initialEntries={["/companies/appointment/create"]}>
@@ -91,4 +99,14 @@ test('renders correct component for /company/show', () => {
     );
 
     expect(screen.getByTestId('company_show')).toBeInTheDocument();
+});
+
+test('renders correct component for /company/create', () => {
+    render(
+        <MemoryRouter initialEntries={["/company/create"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('company_create')).toBeInTheDocument();
 });
