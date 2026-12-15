@@ -34,6 +34,14 @@ jest.mock('./companies/CompaniesTagsSidebar', () => {
     };
 });
 
+jest.mock('./companies/Edit', () => {
+    const React = require('react');
+
+    return function MockComponent() {
+        return React.createElement('div', { 'data-testid': 'company_edit' });
+    };
+});
+
 test('renders correct component for /companies/appointment/create', () => {
     render(
         <MemoryRouter initialEntries={["/companies/appointment/create"]}>
@@ -55,4 +63,14 @@ test('renders correct component for /companies', () => {
     expect(screen.getByTestId('search_panel')).toBeInTheDocument();
     expect(screen.getByTestId('sidebar')).toBeInTheDocument();
     expect(screen.getByTestId('companies_tags_sidebar')).toBeInTheDocument();
+});
+
+test('renders correct component for /company/edit', () => {
+    render(
+        <MemoryRouter initialEntries={["/company/edit"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('company_edit')).toBeInTheDocument();
 });
