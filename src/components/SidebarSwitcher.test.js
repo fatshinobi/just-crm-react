@@ -66,6 +66,22 @@ jest.mock('./companies/Create', () => {
     };
 });
 
+jest.mock('./attachments/Create', () => {
+    const React = require('react');
+
+    return function MockComponent() {
+        return React.createElement('div', { 'data-testid': 'attachment_create' });
+    };
+});
+
+jest.mock('./attachments/Edit', () => {
+    const React = require('react');
+
+    return function MockComponent() {
+        return React.createElement('div', { 'data-testid': 'attachment_edit' });
+    };
+});
+
 test('renders correct component for /companies/appointment/create', () => {
     render(
         <MemoryRouter initialEntries={["/companies/appointment/create"]}>
@@ -147,4 +163,24 @@ test('renders correct component for /company/appointments/edit', () => {
     );
 
     expect(screen.getByTestId('appointment_edit')).toBeInTheDocument();
+});
+
+test('renders correct component for /company/attachments/create', () => {
+    render(
+        <MemoryRouter initialEntries={["/company/attachments/create"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('attachment_create')).toBeInTheDocument();
+});
+
+test('renders correct component for /company/attachments/edit', () => {
+    render(
+        <MemoryRouter initialEntries={["/company/attachments/edit"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('attachment_edit')).toBeInTheDocument();
 });
