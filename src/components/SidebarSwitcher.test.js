@@ -212,3 +212,13 @@ test('renders correct component for /dashboard/appointments/edit', () => {
 
     expect(screen.getByTestId('appointment_edit')).toBeInTheDocument();
 });
+
+test('renders correct component for /dashboard/appointments/create', () => {
+    render(
+        <MemoryRouter initialEntries={["/dashboard/appointments/create"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('appointment_create')).toBeInTheDocument();
+});
