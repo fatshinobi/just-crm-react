@@ -74,6 +74,14 @@ jest.mock('./companies/Create', () => {
     };
 });
 
+jest.mock('./EditTags', () => {
+    const React = require('react');
+
+    return function MockComponent() {
+        return React.createElement('div', { 'data-testid': 'edit_tags' });
+    };
+});
+
 jest.mock('./attachments/Create', () => {
     const React = require('react');
 
@@ -221,4 +229,34 @@ test('renders correct component for /dashboard/appointments/create', () => {
     );
 
     expect(screen.getByTestId('appointment_create')).toBeInTheDocument();
+});
+
+test('renders correct component for /person/tags', () => {
+    render(
+        <MemoryRouter initialEntries={["/person/tags"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('edit_tags')).toBeInTheDocument();
+});
+
+test('renders correct component for /opportunity/tags', () => {
+    render(
+        <MemoryRouter initialEntries={["/opportunity/tags"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('edit_tags')).toBeInTheDocument();
+});
+
+test('renders correct component for /company/tags', () => {
+    render(
+        <MemoryRouter initialEntries={["/company/tags"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('edit_tags')).toBeInTheDocument();
 });
