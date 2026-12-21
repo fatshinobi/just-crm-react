@@ -231,6 +231,16 @@ test('renders correct component for /dashboard/appointments/create', () => {
     expect(screen.getByTestId('appointment_create')).toBeInTheDocument();
 });
 
+test('renders correct component for /person/tags', () => {
+    render(
+        <MemoryRouter initialEntries={["/person/tags"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('edit_tags')).toBeInTheDocument();
+});
+
 test('renders correct component for /company/tags', () => {
     render(
         <MemoryRouter initialEntries={["/company/tags"]}>
