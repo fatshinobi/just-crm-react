@@ -114,6 +114,14 @@ jest.mock('./company_person/Edit', () => {
     };
 });
 
+jest.mock('./person_company/Edit', () => {
+    const React = require('react');
+
+    return function MockComponent() {
+        return React.createElement('div', { 'data-testid': 'person_company_edit' });
+    };
+});
+
 test('renders correct component for /companies/appointment/create', () => {
     render(
         <MemoryRouter initialEntries={["/companies/appointment/create"]}>
