@@ -106,11 +106,27 @@ jest.mock('./company_person/Create', () => {
     };
 });
 
+jest.mock('./person_company/Create', () => {
+    const React = require('react');
+
+    return function MockComponent() {
+        return React.createElement('div', { 'data-testid': 'person_company_create' });
+    };
+});
+
 jest.mock('./company_person/Edit', () => {
     const React = require('react');
 
     return function MockComponent() {
         return React.createElement('div', { 'data-testid': 'company_person_edit' });
+    };
+});
+
+jest.mock('./person_company/Edit', () => {
+    const React = require('react');
+
+    return function MockComponent() {
+        return React.createElement('div', { 'data-testid': 'person_company_edit' });
     };
 });
 
@@ -295,4 +311,24 @@ test('renders correct component for /company_person/create', () => {
     );
 
     expect(screen.getByTestId('company_person_create')).toBeInTheDocument();
+});
+
+test('renders correct component for /person_company/edit', () => {
+    render(
+        <MemoryRouter initialEntries={["/person_company/edit"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('person_company_edit')).toBeInTheDocument();
+});
+
+test('renders correct component for /person_company/create', () => {
+    render(
+        <MemoryRouter initialEntries={["/person_company/create"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('person_company_create')).toBeInTheDocument();
 });
