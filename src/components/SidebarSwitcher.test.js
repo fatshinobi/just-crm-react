@@ -304,3 +304,13 @@ test('renders correct component for /company_person/create', () => {
 
     expect(screen.getByTestId('company_person_create')).toBeInTheDocument();
 });
+
+test('renders correct component for /person_company/edit', () => {
+    render(
+        <MemoryRouter initialEntries={["/person_company/edit"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('person_company_edit')).toBeInTheDocument();
+});
