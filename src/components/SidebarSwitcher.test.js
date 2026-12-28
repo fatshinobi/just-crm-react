@@ -106,14 +106,6 @@ jest.mock('./company_person/Create', () => {
     };
 });
 
-jest.mock('./person_company/Create', () => {
-    const React = require('react');
-
-    return function MockComponent() {
-        return React.createElement('div', { 'data-testid': 'person_company_create' });
-    };
-});
-
 jest.mock('./company_person/Edit', () => {
     const React = require('react');
 
@@ -122,11 +114,27 @@ jest.mock('./company_person/Edit', () => {
     };
 });
 
+jest.mock('./person_company/Create', () => {
+    const React = require('react');
+
+    return function MockComponent() {
+        return React.createElement('div', { 'data-testid': 'person_company_create' });
+    };
+});
+
 jest.mock('./person_company/Edit', () => {
     const React = require('react');
 
     return function MockComponent() {
         return React.createElement('div', { 'data-testid': 'person_company_edit' });
+    };
+});
+
+jest.mock('./people/PeopleTagsSidebar', () => {
+    const React = require('react');
+
+    return function MockComponent() {
+        return React.createElement('div', { 'data-testid': 'people_tags_sidebar' });
     };
 });
 
@@ -139,7 +147,6 @@ test('renders correct component for /companies/appointment/create', () => {
 
     expect(screen.getByTestId('appointment_create')).toBeInTheDocument();
 });
-
 
 test('renders correct component for /companies', () => {
     render(
@@ -253,16 +260,6 @@ test('renders correct component for /dashboard/appointments/edit', () => {
     expect(screen.getByTestId('appointment_edit')).toBeInTheDocument();
 });
 
-test('renders correct component for /company_person/edit', () => {
-    render(
-        <MemoryRouter initialEntries={["/company_person/edit"]}>
-            <SidebarSwitcher />
-        </MemoryRouter>
-    );
-
-    expect(screen.getByTestId('company_person_edit')).toBeInTheDocument();
-});
-
 test('renders correct component for /dashboard/appointments/create', () => {
     render(
         <MemoryRouter initialEntries={["/dashboard/appointments/create"]}>
@@ -303,6 +300,16 @@ test('renders correct component for /company/tags', () => {
     expect(screen.getByTestId('edit_tags')).toBeInTheDocument();
 });
 
+test('renders correct component for /company_person/edit', () => {
+    render(
+        <MemoryRouter initialEntries={["/company_person/edit"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('company_person_edit')).toBeInTheDocument();
+});
+
 test('renders correct component for /company_person/create', () => {
     render(
         <MemoryRouter initialEntries={["/company_person/create"]}>
@@ -341,4 +348,16 @@ test('renders correct component for /people/appointment/create', () => {
     );
 
     expect(screen.getByTestId('appointment_create')).toBeInTheDocument();
+});
+
+test('renders correct component for /people', () => {
+    render(
+        <MemoryRouter initialEntries={["/people"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('search_panel')).toBeInTheDocument();
+    expect(screen.getByTestId('sidebar')).toBeInTheDocument();
+    expect(screen.getByTestId('people_tags_sidebar')).toBeInTheDocument();
 });
