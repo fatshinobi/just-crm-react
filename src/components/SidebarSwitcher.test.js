@@ -98,6 +98,14 @@ jest.mock('./attachments/Edit', () => {
     };
 });
 
+jest.mock('./people/Create', () => {
+    const React = require('react');
+
+    return function MockComponent() {
+        return React.createElement('div', { 'data-testid': 'person_create' });
+    };
+});
+
 jest.mock('./company_person/Create', () => {
     const React = require('react');
 
@@ -360,4 +368,14 @@ test('renders correct component for /people', () => {
     expect(screen.getByTestId('search_panel')).toBeInTheDocument();
     expect(screen.getByTestId('sidebar')).toBeInTheDocument();
     expect(screen.getByTestId('people_tags_sidebar')).toBeInTheDocument();
+});
+
+test('renders correct component for /person/create', () => {
+    render(
+        <MemoryRouter initialEntries={["/person/create"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('person_create')).toBeInTheDocument();
 });
