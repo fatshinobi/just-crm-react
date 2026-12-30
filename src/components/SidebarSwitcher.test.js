@@ -415,3 +415,13 @@ test('renders correct component for /person/edit', () => {
 
     expect(screen.getByTestId('person_edit')).toBeInTheDocument();
 });
+
+test('renders correct component for /person/appointments/create', () => {
+    render(
+        <MemoryRouter initialEntries={["/person/appointments/create"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('appointment_create')).toBeInTheDocument();
+});
