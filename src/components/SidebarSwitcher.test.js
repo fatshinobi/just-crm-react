@@ -425,3 +425,23 @@ test('renders correct component for /person/appointments/create', () => {
 
     expect(screen.getByTestId('appointment_create')).toBeInTheDocument();
 });
+
+test('renders correct component for /person/appointments/edit', () => {
+    render(
+        <MemoryRouter initialEntries={["/person/appointments/edit"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('appointment_edit')).toBeInTheDocument();
+});
+
+test('renders correct component for /person/appointments/show', () => {
+    render(
+        <MemoryRouter initialEntries={["/person/appointments/show"]}>
+            <SidebarSwitcher />
+        </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('sidebar')).toBeInTheDocument();
+});
